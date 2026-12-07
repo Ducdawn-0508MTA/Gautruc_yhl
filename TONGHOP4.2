@@ -1,0 +1,90 @@
+#include <stdio.h>
+
+#define MAX 200
+#define DIEM_GIOI 10
+#define DIEM_DAT 5
+#define GIOI 8
+#define KHA 6.5
+
+int main() {
+    int n, i;
+    int so_dat, so_gioi;
+    int tiep_tuc;
+    float diem[MAX];
+    float tong, diem_tb;
+    float diem_cao_nhat, diem_thap_nhat;
+    float ty_le_dat;
+
+    do {
+        do {
+            printf("Nhập số lượng sinh viên (1 <= n <= %d): ", MAX);
+            scanf("%d", &n);
+            if (n < 1 || n > MAX) {
+                printf("Vui lòng nhập lại số lượng sinh viên!\n");
+            }
+        } while (n < 1 || n > MAX);
+
+        tong = 0;
+        so_dat = 0;
+        so_gioi = 0;
+        for (i = 0; i < n; ) {
+            printf("Nhập điểm sinh viên %d (0-%.0f): ",
+                   i + 1, (float)DIEM_GIOI);
+            scanf("%f", &diem[i]);
+
+            if (diem[i] < 0 || diem[i] > DIEM_GIOI) {
+                printf("Vui lòng nhập lại điểm\n");
+                continue;}
+
+            tong += diem[i];
+            if (diem[i] >= DIEM_DAT) {
+                so_dat++;}
+            if (diem[i] >= GIOI) {
+                so_gioi++;}
+            if (i == 0) {
+                diem_cao_nhat = diem[i];
+                diem_thap_nhat = diem[i];
+            } 
+            else {
+                if (diem[i] > diem_cao_nhat) {
+                    diem_cao_nhat = diem[i];}
+
+                if (diem[i] < diem_thap_nhat) {
+                    diem_thap_nhat = diem[i];}}
+           i++;
+        }
+
+        diem_tb = tong / n;
+        ty_le_dat = so_dat * 100.0 / n;
+
+        printf("\n========== KET QUA ==========\n");
+        printf("\nĐiểm trung bình: %.2f\n", diem_tb);
+        printf("\nĐiểm cao nhât: %.2f\n", diem_cao_nhat);
+        printf("\nĐiểm thấp nhất: %.2f\n", diem_thap_nhat);
+        printf("\nSố sinh viên xếp hạng đạt: %d\n", so_dat);
+        printf("\nSố sinh viên xếp loại giỏi: %d\n", so_gioi);
+        printf("\nTỉ lệ  đạt là: %.2f%%\n", ty_le_dat);
+
+        if (diem_tb >= GIOI && ty_le_dat >= 90) {
+            printf("\nChất lượng lớp: Tốt\n");
+        } else if (diem_tb >= KHA && ty_le_dat >= 75) {
+            printf("\nChất lượng lớp: Khá\n");
+        } else {
+            printf("\nChất lượng lớp: Cần cải thiện\n");
+        }
+
+        do {
+            printf("\nNhập 1 để tiếp tục nhập lớp khác|0 để kết thúc chương trình\n");
+            scanf("%d", &tiep_tuc);
+
+            if (tiep_tuc != 0 && tiep_tuc != 1) {
+                printf("Vui lòng nhập lại lựa chọn của bạn!\n");
+            }
+        } while (tiep_tuc != 0 && tiep_tuc != 1);
+
+    } while (tiep_tuc == 1);
+
+    printf("Kết thúc chương trình\n");
+
+    return 0;
+}
